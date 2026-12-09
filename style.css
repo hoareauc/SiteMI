@@ -1,1080 +1,1343 @@
-:root{
-		--main-radius:5px;
-		--main-padding:5px;
+/* ==========================================================================
+   International Master in Structural Mechanics and Coupled Systems (MR15101A)
+   Design system aligned with www.cnam.fr (Conservatoire national des arts et métiers)
+   ========================================================================== */
+
+:root {
+  /* Cnam Crimson (Couleur 1 & 4 from www.cnam.fr) */
+  --cnam-red-100: #370002;
+  --cnam-red-90: #590006;
+  --cnam-red-80: #7f0010;
+  --cnam-red-70: #aa1320;
+  --cnam-red-60: #d03337;
+  --cnam-red-base: #c1002a;
+  --cnam-red-20: #ffe4e1;
+  --cnam-red-10: #fff8f7;
+
+  /* Cnam Deep Navy (Couleur 2 from www.cnam.fr — primary structural ink & dark ground) */
+  --cnam-navy-100: #00172f;
+  --cnam-navy-90: #0b2a46;
+  --cnam-navy-80: #203e5b;
+  --cnam-navy-70: #3c5772;
+  --cnam-navy-60: #5a728b;
+  --cnam-navy-40: #93a4b5;
+  --cnam-navy-30: #bac5d0;
+  --cnam-navy-20: #e8ebef;
+  --cnam-navy-10: #f8f9fa;
+
+  /* Cnam Sky (Couleur 3 from www.cnam.fr — scientific accent) */
+  --cnam-sky-80: #2d3f42;
+  --cnam-sky-70: #41595e;
+  --cnam-sky-base: #a1d6df;
+  --cnam-sky-20: #d9eef2;
+  --cnam-sky-10: #f6fbfc;
+
+  /* Cnam Signal (Couleur 5 — warm ochre/gold for internship/computing tags) */
+  --cnam-amber-80: #7a4b00;
+  --cnam-amber-20: #fef3d6;
+
+  /* Semantic surfaces & text */
+  --bg-page: #ffffff;
+  --bg-subtle: var(--cnam-navy-10);
+  --bg-muted: var(--cnam-navy-20);
+  --text-primary: var(--cnam-navy-90);
+  --text-secondary: var(--cnam-navy-70);
+  --text-on-dark: #ffffff;
+  --text-on-dark-muted: #d9eef2;
+  --border-subtle: var(--cnam-navy-20);
+  --border-strong: var(--cnam-navy-30);
+
+  /* Typography (official www.cnam.fr pairing) */
+  --font-display: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+  --font-body: 'Raleway', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Spacing & layout */
+  --container-max: 1180px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --shadow-sm: 0 2px 8px rgba(11, 42, 70, 0.06);
+  --shadow-md: 0 8px 24px rgba(11, 42, 70, 0.1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --header-height: 76px;
 }
 
-.container{
-	display:grid;
-	min-height:100vh;
-	grid-template-columns: 1fr 1fr 1fr 1fr;
-	grid-template-rows: auto;
-	font-family: Trebuchet MS, Verdana, Helvetica, sans-serif;
-	grid-template-areas:
-		"title title title title"
-		"nav nav nav nav"
-		"banniere banniere banniere banniere"
-		"inscription inscription inscription inscription"
-		"sidebar main main main"
-		"sidebar content1 content1 content1"
-		"sidebar content2 content2 content2"
-		"sidebar content3 content3 content3"
-		"sidebar footer footer footer";
-	grid-gap: 0.3rem;
+/* Base & Browser Surface Theming */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-#title{
-	display: grid;
-	grid-template-columns: 1fr;	
-	grid-template-rows: 0.5fr 0.5fr;
-	color: white;
-	grid-area: title;
-	background-color: #c1002aff;
-	grid-area: title;
-	text-align: center;
-	padding: 15px;
-	font-size: 1.3em;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 24px);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-
-nav{
-	display: grid;
-	grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
-	grid-area: nav;
-	border-radius:var(--main-radius);
-	padding-top:var(--main-padding);
-	text-align: center;
-	padding-bottom:10px
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.68;
+  caret-color: var(--cnam-red-70);
 }
 
-/* Sidebar links */
-nav a {
-  color: black;
-  padding: 16px;
+::selection {
+  background-color: var(--cnam-navy-90);
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cnam-navy-10);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cnam-navy-30);
+  border-radius: 5px;
+  border: 2px solid var(--cnam-navy-10);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cnam-navy-60);
+}
+
+/* Focus rings */
+:focus-visible {
+  outline: 2px solid var(--cnam-red-70);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--cnam-navy-90);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 3.6vw, 3.15rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 2.4vw, 2.05rem);
+  font-weight: 700;
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 2px solid var(--cnam-navy-20);
+  position: relative;
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 52px;
+  height: 2px;
+  background-color: var(--cnam-red-70);
+}
+
+h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-top: 1.75rem;
+  margin-bottom: 0.65rem;
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 1.1rem;
+  max-width: 72ch;
+}
+
+a {
+  color: var(--cnam-red-70);
+  text-decoration: underline;
+  text-decoration-color: rgba(170, 19, 32, 0.38);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  transition: color 0.18s var(--ease-out), text-decoration-color 0.18s var(--ease-out);
+}
+
+a:hover {
+  color: var(--cnam-navy-90);
+  text-decoration-color: var(--cnam-navy-90);
+}
+
+/* Skip link (declared after base link rule so white-on-navy always wins) */
+.skip-link,
+.skip-link:visited,
+.skip-link:hover {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 1000;
+  background-color: var(--cnam-navy-90);
+  color: #ffffff;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
   text-decoration: none;
-  text-align: center;
 }
 
-/* Active/current link */
-nav a.active {
-  background-color: #04AA6D;
-  color: white;
-  text-align: center;
+.skip-link:focus {
+  top: 16px;
 }
 
-/* Links on mouse-over */
-nav a:hover:not(.active) {
-  background-color: #c1002aff;
-  color: white;
-  border-radius:var(--main-radius);
-  text-align: center;
-}
-
-
-#banniere{
-	background: url('figures/cnam.jpg') no-repeat;
-	grid-area: banniere;
-	width : auto;
-	height: 170px;
-	text-align: center;
-	padding-bottom : 10px;	
-}
-
-#inscription{
-	grid-area: inscription;
-	width : auto;
-	height: 90px;
-	border-radius:var(--main-radius);
-	font-size: 1.1em;
-	background-color: #c1002aff;
-	color: white;
-	text-align: center;
-	padding-bottom : 10px;	
-	padding-top : 15px;	
-	margin-top: 0.5em;
-}
-
-main{
-	text-align: justify;
-	background: white;
-	grid-area: main;
-	border-radius:var(--main-radius);
-	padding-top:var(--main-padding);
-	padding-right:var(--main-padding);
-	padding-left:var(--main-padding);
-}
-
-main #lim{
-	background-color: #c1002aff;
-    color: #c1002aff;
-	widt: 100vw;
-	height: 1.5px;
-}
-
-
-main #fields{
-	display: grid;
-	grid-template-columns: 0.5fr 0.5fr;
-	grid-template-rows: 0.5fr 0.5fr;
-	height: auto;
-	text-align:center;
-	padding:15px;
-	grid-gap: 1rem;
-	color:#c1002aff;
-	font-size: 0.9em;
-	padding-bottom:10px;
-}
-
-main #teacherfig{
-	display: grid;
-	grid-template-columns: 0.05fr 0.9fr;
-	height: auto;
-	text-align:left;
-	padding:5px;
-	padding:30px;
-	grid-gap: 1rem;
-	color:#c1002aff;
-	font-size: 0.9em;
-	padding-bottom:10px;
-}
-
-
-main p{
-	font-size: 1.0em;
-}
-
-main ul{
-	font-size: 1.0em;
-}
-
-main #list{
-	border-radius:var(--main-radius);
-	font-size: 0.9em;
-	background-color: #c1002aff;
-	color: white;
-	padding:10px;
-}
-
-h2
-{
-    font-size: 1.1em;
-	color: #c1002aff;
-}
-
-#sidebar{
-	background: white;
-	grid-area: sidebar;
-	border-radius:var(--main-radius);
-	padding-top:10px;
-}
-
-/* Sidebar links */
-#sidebar a {
-	display:grid;
-	color: black;
-	text-decoration: none;
-	padding: 16px;
-	grid-template-columns : 1fr;
-	text-align: center;	
-}
-
-/* Active/current link */
-#sidebar a.active {
-  background-color: #04AA6D;
-  color: white;
-}
-
-/* Links on mouse-over */
-#sidebar a:hover:not(.active) {
-  background-color: #c1002aff;
-  color: white;
-  border-radius:var(--main-radius);
-}
-
-#sidebar ul
-{
-	border-radius:var(--main-radius);
-	padding-top:var(--main-padding);
-	display:grid;
-	
-}
-
-#content1{
-	color: white;
-	background: #c1002aff;
-	grid-area: content1;
-	border-radius:var(--main-radius);
-	padding:10px;
-	text-align: left;
-	height: auto;
-	font-size: 0.8em;
-}
-
-#content1 ul{
-	padding: 5px 10px 5px 25px;
-	margin: 4px 0;
-}
-
-#content2{
-	color: white;
-	background: #c1002aff;
-	grid-area: content2;
-	border-radius:var(--main-radius);
-	padding:10px;
-	text-align: left;
-	height: auto;
-	font-size: 0.8em;
-}
-
-#content2 ul{
-	padding: 5px 10px 5px 25px;
-	margin: 4px 0;
-}
-
-
-#content3{
-	color: white;
-	background: #c1002aff;
-	grid-area: content3;
-	padding:10px;
-	border-radius:var(--main-radius);
-	text-align: left;
-	height: auto;
-	font-size: 0.8em;
-}
-
-#content3 ul{
-	padding: 5px 10px 5px 25px;
-	margin: 4px 0;
-}
-
-table:first-child,
-td {
-    border: 1px solid #333;
-	/* text-align: center; */
-	padding-top:0.3em;
-	font-size: 0.9em;
-	vertical-align:top;
-}
-
-
-
-thead,
-tfoot {
-    background-color: #c1002aff;
-    color: #fff;
-}
-
-
-
-
-footer{
-	background: white;
-	color:black;
-	grid-area: footer;
-	border-radius:var(--main-radius);
-	padding-top:var(--main-padding);
-	text-align: center;
-	height: 100px;
-	padding-bottom:var(--main-padding);
-	font-size: 0.7em;
-}
-
-@media only screen and (max-width:750px){
-	.container{
-	grid-template-columns: 1fr;
-	grid-template-rows: auto;
-	grid-template-areas:
-		"title"
-		"nav"
-		"banniere"
-		"inscription"
-		"main"
-		"content1"
-		"content2"
-		"content3"
-		"footer"
-		"sidebar";
-	grid-gap: 0.2rem;
-	}
-	#sidebar a {
-    text-align: center;
-    float: none;
-	}
-	nav
-	{
-		display:grid;
-		grid-template-columns: 1fr;
-		justify-content: space-between;
-		list-style-type: none;
-	}
-	main #fields{
-	display: grid;
-	grid-template-columns: 1fr;
-	width : auto;
-	height: auto;
-	text-align:center;
-}
-}
-
-@media only screen and (min-width:900px){
-	.container{
-	width: 900px;
-	margin: auto;
-	display:grid;
-	min-height:100vh;
-	grid-template-columns: 1fr 1fr 1fr 1fr;
-	grid-template-rows: auto;
-	grid-template-areas:
-		"title title title title"
-		"nav nav nav nav"
-		"banniere banniere banniere banniere"
-		"inscription inscription inscription inscription"
-		"sidebar main main main"
-		"sidebar content1 content1 content1"
-		"sidebar content2 content2 content2"
-		"sidebar content3 content3 content3"
-		"sidebar footer footer footer";
-	grid-gap: 0.2rem;
-	}
-}
-
-
-
-.fold {
-	/* background: -webkit-linear-gradient(top, #e5e5e5, #ccc); */
-	padding: 10px;
-	width: 95%;
-	height: 100%;
-	color: #000000;
-	-webkit-transition: all 0.3s linear;
-	-moz-transition: all 0.3s linear;
-	transition: all 0.3s linear;
-}
-
-
-/* Fold unfold Applied Mathematics */
-.unfolder { display: none; }
-
-.toggle-label {
-	display: inline-block;
-	cursor: pointer;
-	/* font-size: 15px; */
-	border-radius: 5px;
-	padding: 5px;
-}
-.unfold-icon, .fold-icon {
-  color: #999;
-  // fixed width to stop the icon from wiggling
-  width: 10px;
-  display: inline-block;
-}
-.unfolder ~ .fold {
-  display: none;
-}
-.unfolder ~ label .fold-icon {
-  display: none;
-}
-
-.unfolder:checked ~ .fold {
+img {
+  max-width: 100%;
+  height: auto;
   display: block;
 }
-.unfolder:checked ~ label .fold-icon {
-  display: inline-block;
-}
-.unfolder:checked ~ label .unfold-icon {
-  display: none;
+
+/* Container utility */
+.site-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2rem);
 }
 
-/* Fold unfold Applied Mathematics */
-.unfolderUSMC71 { display: none; }
-
-.toggle-labelUSMC71 {
-	display: inline-block;
-	cursor: pointer;
-	/* font-size: 15px; */
-	border-radius: 5px;
-	padding: 5px;
-}
-.unfold-iconUSMC71, .fold-iconUSMC71 {
-  color: #999;
-  // fixed width to stop the icon from wiggling
-  width: 10px;
-  display: inline-block;
-}
-.unfolderUSMC71 ~ .foldUSMC71 {
-  display: none;
-}
-.unfolderUSMC71 ~ label .fold-iconUSMC71 {
-  display: none;
+/* ==========================================================================
+   Site Header & Navigation (www.cnam.fr institutional top bar)
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: 0 1px 0 rgba(11, 42, 70, 0.04);
+  padding-block: 0.5rem;
 }
 
-.unfolderUSMC71:checked ~ .foldUSMC71 {
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: calc(var(--header-height) - 1rem);
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  text-decoration: none;
+  color: var(--cnam-navy-90);
+  flex-shrink: 0;
+}
+
+.site-brand:hover {
+  color: var(--cnam-navy-90);
+}
+
+.site-brand__logo {
+  height: 28px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.site-brand__divider {
+  width: 1px;
+  height: 32px;
+  background-color: var(--cnam-navy-30);
+}
+
+.site-brand__name {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--cnam-navy-90);
+  max-width: 240px;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.site-nav__link {
+  padding: 0.55rem 0.9rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--cnam-navy-90);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  position: relative;
+  transition: background-color 0.18s var(--ease-out), color 0.18s var(--ease-out);
+}
+
+.site-nav__link:hover {
+  background-color: var(--cnam-navy-10);
+  color: var(--cnam-red-70);
+}
+
+.site-nav__link[aria-current="page"] {
+  color: var(--cnam-red-70);
+  background-color: var(--cnam-red-10);
+}
+
+.site-nav__link[aria-current="page"]::after {
+  content: '';
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.25rem;
+  height: 2px;
+  background-color: var(--cnam-red-70);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+/* Cnam Buttons ([data-style=style-bouton] from cnamTheme.css) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.2rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), color 0.18s var(--ease-out), transform 0.15s var(--ease-out);
+}
+
+.btn--primary {
+  background-color: var(--cnam-red-70);
+  border-color: var(--cnam-red-70);
+  color: #ffffff;
+}
+
+.btn--primary:hover {
+  background-color: var(--cnam-red-60);
+  border-color: var(--cnam-red-60);
+  color: #ffffff;
+}
+
+.btn--navy {
+  background-color: var(--cnam-navy-90);
+  border-color: var(--cnam-navy-90);
+  color: #ffffff;
+}
+
+.btn--navy:hover {
+  background-color: var(--cnam-navy-80);
+  border-color: var(--cnam-navy-80);
+  color: #ffffff;
+}
+
+.btn--outline-light {
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+}
+
+.btn--outline-light:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.btn--outline-navy {
+  background-color: #ffffff;
+  border-color: var(--cnam-navy-30);
+  color: var(--cnam-navy-90);
+}
+
+.btn--outline-navy:hover {
+  background-color: var(--cnam-navy-10);
+  border-color: var(--cnam-navy-90);
+  color: var(--cnam-navy-90);
+}
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  background: transparent;
+  border: 1.5px solid var(--cnam-navy-30);
+  border-radius: var(--radius-sm);
+  color: var(--cnam-navy-90);
+  cursor: pointer;
+}
+
+.nav-toggle:hover {
+  background-color: var(--cnam-navy-10);
+  border-color: var(--cnam-navy-90);
+}
+
+/* ==========================================================================
+   Hero Band (Cnam Deep Navy + Historic Paris Campus Photo)
+   ========================================================================== */
+.hero {
+  background-color: var(--cnam-navy-90);
+  color: var(--text-on-dark);
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
+}
+
+.hero--compact {
+  padding-block: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: stretch;
+}
+
+.hero--compact .hero__grid {
+  grid-template-columns: 1fr;
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero__title {
+  color: #ffffff;
+  margin-bottom: 0.85rem;
+}
+
+.hero__subtitle {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-on-dark-muted);
+  margin-bottom: 1.6rem;
+  max-width: 58ch;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.hero__media {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  min-height: 240px;
+  background-color: var(--cnam-navy-100);
+}
+
+.hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero__caption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(to top, rgba(0, 23, 47, 0.88), rgba(0, 23, 47, 0));
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* Program Key Facts Strip (below hero, high-contrast Cnam slate bar) */
+.facts-strip {
+  background-color: var(--cnam-navy-10);
+  border-bottom: 1px solid var(--border-subtle);
+  padding-block: 0.75rem;
+}
+
+.facts-strip__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.facts-strip__item {
+  padding: 0.65rem 1.25rem;
+  border-right: 1px solid var(--border-subtle);
+}
+
+.facts-strip__item:first-child {
+  padding-left: 0.75rem;
+}
+
+.facts-strip__item:last-child {
+  border-right: none;
+  padding-right: 0.75rem;
+}
+
+.facts-strip__label {
   display: block;
-}
-.unfolderUSMC71:checked ~ label .fold-iconUSMC71 {
-  display: inline-block;
-}
-.unfolderUSMC71:checked ~ label .unfold-iconUSMC71 {
-  display: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--cnam-navy-60);
+  margin-bottom: 0.2rem;
 }
 
-/* Fold unfold Mechanical Analysis and Design */
-.unfolderUSMC72 { display: none; }
-
-.toggle-labelUSMC72 {
-	display: inline-block;
-	cursor: pointer;
-	/* font-size: 15px; */
-	border-radius: 5px;
-	padding: 5px;
-}
-.unfold-iconUSMC72, .fold-iconUSMC72 {
-  color: #999;
-  // fixed width to stop the icon from wiggling
-  width: 10px;
-  display: inline-block;
-}
-.unfolderUSMC72 ~ .foldUSMC72 {
-  display: none;
-}
-.unfolderUSMC72 ~ label .fold-iconUSMC72 {
-  display: none;
-}
-
-.unfolderUSMC72:checked ~ .foldUSMC72 {
+.facts-strip__value {
   display: block;
-}
-.unfolderUSMC72:checked ~ label .fold-iconUSMC72 {
-  display: inline-block;
-}
-.unfolderUSMC72:checked ~ label .unfold-iconUSMC72 {
-  display: none;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--cnam-navy-90);
+  line-height: 1.35;
 }
 
-/* Fold unfold Contnuum Mechanics */
-.unfolderUSMC73 { display: none; }
-
-.toggle-labelUSMC73 {
-	display: inline-block;
-	cursor: pointer;
-	/* font-size: 15px; */
-	border-radius: 5px;
-	padding: 5px;
-}
-.unfold-iconUSMC73, .fold-iconUSMC73 {
-  color: #999;
-  // fixed width to stop the icon from wiggling
-  width: 10px;
-  display: inline-block;
-}
-.unfolderUSMC73 ~ .foldUSMC73 {
-  display: none;
-}
-.unfolderUSMC73 ~ label .fold-iconUSMC73 {
-  display: none;
+/* ==========================================================================
+   Main Two-Column Editorial Layout (Sticky TOC Sidebar + Content)
+   ========================================================================== */
+.page-body {
+  padding-block: clamp(2rem, 4vw, 3.25rem);
 }
 
-.unfolderUSMC73:checked ~ .foldUSMC73 {
+.page-layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  align-items: start;
+}
+
+.page-sidebar {
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+}
+
+.toc {
+  background-color: var(--cnam-navy-10);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+}
+
+.toc__title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--cnam-navy-90);
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.toc__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.toc__link {
   display: block;
-}
-.unfolderUSMC73:checked ~ label .fold-iconUSMC73 {
-  display: inline-block;
-}
-.unfolderUSMC73:checked ~ label .unfold-iconUSMC73 {
-  display: none;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--cnam-navy-70);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.16s var(--ease-out), color 0.16s var(--ease-out);
 }
 
-/* Fold unfold Vibrations */
-.unfolderUSMC74 { display: none; }
-
-.toggle-labelUSMC74 {
-	display: inline-block;
-	cursor: pointer;
-	/* font-size: 15px; */
-	border-radius: 5px;
-	padding: 5px;
+.toc__link:hover,
+.toc__link.is-active {
+  background-color: #ffffff;
+  color: var(--cnam-red-70);
+  box-shadow: 0 1px 2px rgba(11, 42, 70, 0.06);
 }
-.unfold-iconUSMC74, .fold-iconUSMC74 {
-  color: #999;
-  // fixed width to stop the icon from wiggling
+
+.toc__cta {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.toc__cta .btn {
+  width: 100%;
+  font-size: 0.85rem;
+}
+
+.page-main > :first-child {
+  margin-top: 0;
+}
+
+/* Degree Track Note */
+.degree-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--cnam-sky-10);
+  border: 1px solid var(--cnam-sky-20);
+  border-radius: var(--radius-md);
+  margin-bottom: 2rem;
+  font-size: 0.92rem;
+  color: var(--cnam-navy-90);
+}
+
+.degree-banner__code {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.8rem;
+  background-color: var(--cnam-navy-90);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  border-radius: var(--radius-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial Lists */
+.styled-list {
+  margin: 0.75rem 0 1.4rem;
+  padding-left: 1.35rem;
+  max-width: 70ch;
+}
+
+.styled-list li {
+  margin-bottom: 0.65rem;
+  padding-left: 0.25rem;
+}
+
+.styled-list li::marker {
+  color: var(--cnam-red-70);
+}
+
+/* Research Fields Showcase (home.html) */
+.research-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-block: 1.5rem 2rem;
+}
+
+.research-item {
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+
+.research-item:hover {
+  border-color: var(--cnam-navy-30);
+  box-shadow: var(--shadow-sm);
+}
+
+.research-item__media {
+  background-color: var(--cnam-navy-10);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 10;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.research-item__media img {
+  max-height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+
+.research-item__caption {
+  padding: 0.9rem 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--cnam-navy-90);
+  line-height: 1.35;
+}
+
+/* Callout Box (Admission application paths, ICS notice) */
+.notice-box {
+  background-color: var(--cnam-navy-10);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.35rem;
+  margin-block: 1.25rem;
+}
+
+.notice-box p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Program Page: Course Accordions (inspired by www.cnam.fr .accordion--level-1)
+   ========================================================================== */
+.curriculum-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.1rem;
+  margin: 1rem 0 1.5rem;
+  padding: 0.85rem 1rem;
+  background-color: var(--cnam-navy-10);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--cnam-navy-90);
+}
+
+.legend-dot {
   width: 10px;
-  display: inline-block;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
-.unfolderUSMC74 ~ .foldUSMC74 {
-  display: none;
+
+.legend-dot--core { background-color: var(--cnam-red-70); }
+.legend-dot--compute { background-color: #c26a00; }
+.legend-dot--humanities { background-color: #1f5ca8; }
+.legend-dot--internship { background-color: var(--cnam-navy-90); }
+
+.course-year {
+  margin-bottom: 2.25rem;
 }
-.unfolderUSMC74 ~ label .fold-iconUSMC74 {
+
+.course-year__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0.9rem 1.2rem;
+  background-color: var(--cnam-navy-90);
+  color: #ffffff;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.course-year__title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.course-year__meta {
+  font-size: 0.84rem;
+  color: var(--text-on-dark-muted);
+  font-weight: 600;
+}
+
+.course-year__meta a {
+  color: #ffffff;
+  text-decoration-color: rgba(255, 255, 255, 0.55);
+}
+
+.course-list {
+  border: 1px solid var(--border-strong);
+  border-top: none;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.course-item {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.course-item:last-child {
+  border-bottom: none;
+}
+
+.course-item__summary {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) 76px 24px;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.95rem 1.15rem;
+  cursor: pointer;
+  list-style: none;
+  background-color: #ffffff;
+  transition: background-color 0.16s var(--ease-out), color 0.16s var(--ease-out);
+}
+
+.course-item__summary::-webkit-details-marker {
   display: none;
 }
 
-.unfolderUSMC74:checked ~ .foldUSMC74 {
+.course-item__summary:hover {
+  background-color: var(--cnam-navy-10);
+}
+
+.course-item[open] > .course-item__summary {
+  background-color: var(--cnam-navy-90);
+  color: #ffffff;
+}
+
+.course-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.65rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.course-code--core {
+  background-color: var(--cnam-red-10);
+  color: var(--cnam-red-70);
+  border: 1px solid var(--cnam-red-20);
+}
+
+.course-code--compute {
+  background-color: var(--cnam-amber-20);
+  color: var(--cnam-amber-80);
+  border: 1px solid #f4d996;
+}
+
+.course-code--humanities {
+  background-color: #ebf2fb;
+  color: #174987;
+  border: 1px solid #c9ddf5;
+}
+
+.course-code--internship {
+  background-color: var(--cnam-sky-20);
+  color: var(--cnam-navy-90);
+  border: 1px solid var(--cnam-sky-base);
+}
+
+.course-item[open] .course-code {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.course-title {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--cnam-navy-90);
+  line-height: 1.35;
+}
+
+.course-item[open] .course-title {
+  color: #ffffff;
+}
+
+.course-ects {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--cnam-navy-70);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.course-item[open] .course-ects {
+  color: var(--text-on-dark-muted);
+}
+
+.course-chevron {
+  width: 18px;
+  height: 18px;
+  color: var(--cnam-navy-60);
+  transition: transform 0.2s var(--ease-out), color 0.16s var(--ease-out);
+  justify-self: end;
+}
+
+.course-item[open] .course-chevron {
+  transform: rotate(180deg);
+  color: #ffffff;
+}
+
+.course-item__body {
+  padding: 1.15rem 1.35rem 1.25rem;
+  background-color: var(--cnam-navy-10);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--cnam-navy-90);
+}
+
+.course-item__body p:last-child,
+.course-item__body ul:last-child {
+  margin-bottom: 0;
+}
+
+.course-item__body ul {
+  margin: 0.5rem 0 0.85rem;
+  padding-left: 1.3rem;
+}
+
+.course-item__body li {
+  margin-bottom: 0.35rem;
+}
+
+/* ==========================================================================
+   Planning Page: Embedded Calendars
+   ========================================================================== */
+.embed-frame {
+  width: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background-color: #ffffff;
   display: block;
+  margin-top: 0.85rem;
+  margin-bottom: 2rem;
 }
-.unfolderUSMC74:checked ~ label .fold-iconUSMC74 {
+
+/* ==========================================================================
+   Teachers Page: Faculty Directory
+   ========================================================================== */
+.faculty-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.faculty-card {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1.1rem;
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: border-color 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
+}
+
+.faculty-card:hover {
+  border-color: var(--cnam-navy-30);
+  box-shadow: var(--shadow-sm);
+}
+
+.faculty-card__photo {
+  width: 84px;
+  height: 104px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+  background-color: var(--cnam-navy-10);
+}
+
+.faculty-card__info {
+  min-width: 0;
+}
+
+.faculty-card__name {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0 0 0.2rem;
+  line-height: 1.2;
+}
+
+.faculty-card__name a {
+  color: var(--cnam-navy-90);
+  text-decoration: none;
+}
+
+.faculty-card__name a:hover {
+  color: var(--cnam-red-70);
+  text-decoration: underline;
+}
+
+.faculty-card__role {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--cnam-navy-70);
+  margin: 0 0 0.45rem;
+}
+
+.faculty-card__email {
+  font-size: 0.84rem;
+  word-break: break-word;
+}
+
+/* ==========================================================================
+   Contacts Page: Address & Map
+   ========================================================================== */
+.address-card {
+  background-color: var(--cnam-navy-10);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+  font-style: normal;
+  line-height: 1.7;
+}
+
+/* ==========================================================================
+   Highlights Band (3 Stacked Full-Width Horizontal Institutional Boxes)
+   Injected by highlights.js across all pages
+   ========================================================================== */
+.highlights-section {
+  background-color: var(--cnam-navy-10);
+  border-top: 1px solid var(--border-subtle);
+  padding-block: clamp(2.25rem, 4.5vw, 3.25rem);
+}
+
+.highlights-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.highlight-box {
+  background-color: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 1.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.highlight-box--accent {
+  background-color: var(--cnam-navy-90);
+  border-color: var(--cnam-navy-90);
+  color: #ffffff;
+}
+
+.highlight-box__header {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.highlight-box--accent .highlight-box__header {
+  border-bottom-color: rgba(255, 255, 255, 0.18);
+}
+
+.highlight-box__icon {
+  width: 22px;
+  height: 22px;
+  color: var(--cnam-red-70);
+  flex-shrink: 0;
+}
+
+.highlight-box--accent .highlight-box__icon {
+  color: var(--cnam-sky-base);
+}
+
+.highlight-box__title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin: 0;
+  padding: 0;
+  border-bottom: none;
+  color: var(--cnam-navy-90);
+}
+
+.highlight-box__title::after {
+  display: none;
+}
+
+.highlight-box--accent .highlight-box__title {
+  color: #ffffff;
+}
+
+.highlight-box__columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 2rem;
+}
+
+.highlight-box ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.highlight-box li {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+  line-height: 1.62;
+}
+
+.highlight-box li:last-child {
+  margin-bottom: 0;
+}
+
+.highlight-box li::marker {
+  color: var(--cnam-red-70);
+}
+
+.highlight-box--accent li::marker {
+  color: var(--cnam-sky-base);
+}
+
+.highlight-box--accent a {
+  color: #ffffff;
+  text-decoration-color: rgba(161, 214, 223, 0.75);
+}
+
+.highlight-box--accent a:hover {
+  color: var(--cnam-sky-base);
+  text-decoration-color: var(--cnam-sky-base);
+}
+
+.highlight-box__fee-pill {
   display: inline-block;
-}
-.unfolderUSMC74:checked ~ label .unfold-iconUSMC74 {
-  display: none;
-}
-
-
-/* Fold unfold Finite Element Method */
-.unfolderUSMC75 { display: none; }
-
-.toggle-labelUSMC75 {
-	display: inline-block;
-	cursor: pointer;
-	/* font-size: 15px; */
-	border-radius: 5px;
-	padding: 5px;
-}
-.unfold-iconUSMC75, .fold-iconUSMC75 {
-  color: #999;
-  // fixed width to stop the icon from wiggling
-  width: 10px;
-  display: inline-block;
-}
-.unfolderUSMC75 ~ .foldUSMC75 {
-  display: none;
-}
-.unfolderUSMC75 ~ label .fold-iconUSMC75 {
-  display: none;
+  padding: 0.4rem 0.8rem;
+  background-color: var(--cnam-red-70);
+  color: #ffffff;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
-.unfolderUSMC75:checked ~ .foldUSMC75 {
-  display: block;
-}
-.unfolderUSMC75:checked ~ label .fold-iconUSMC75 {
-  display: inline-block;
-}
-.unfolderUSMC75:checked ~ label .unfold-iconUSMC75 {
-  display: none;
-}
-
-/* Fold unfold Structures and composite */
-.unfolderUSMC76 { display: none; }
-
-.toggle-labelUSMC76 {
-	display: inline-block;
-	cursor: pointer;
-	/* font-size: 15px; */
-	border-radius: 5px;
-	padding: 5px;
-}
-.unfold-iconUSMC76, .fold-iconUSMC76 {
-  color: #999;
-  // fixed width to stop the icon from wiggling
-  width: 10px;
-  display: inline-block;
-}
-.unfolderUSMC76 ~ .foldUSMC76 {
-  display: none;
-}
-.unfolderUSMC76 ~ label .fold-iconUSMC76 {
-  display: none;
+/* ==========================================================================
+   Site Footer (Cnam Deep Navy Institutional Footer)
+   ========================================================================== */
+.site-footer {
+  background-color: var(--cnam-navy-100);
+  color: var(--text-on-dark-muted);
+  padding-block: 2.25rem;
+  font-size: 0.88rem;
 }
 
-.unfolderUSMC76:checked ~ .foldUSMC76 {
-  display: block;
-}
-.unfolderUSMC76:checked ~ label .fold-iconUSMC76 {
-  display: inline-block;
-}
-.unfolderUSMC76:checked ~ label .unfold-iconUSMC76 {
-  display: none;
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
 }
 
-/* Fold unfold Structural Optimization */
-.unfolderUSMC77 { display: none; }
-
-.toggle-labelUSMC77 {
-	display: inline-block;
-	cursor: pointer;
-	/* font-size: 15px; */
-	border-radius: 5px;
-	padding: 5px;
-}
-.unfold-iconUSMC77, .fold-iconUSMC77 {
-  color: #999;
-  // fixed width to stop the icon from wiggling
-  width: 10px;
-  display: inline-block;
-}
-.unfolderUSMC77 ~ .foldUSMC77 {
-  display: none;
-}
-.unfolderUSMC77 ~ label .fold-iconUSMC77 {
-  display: none;
+.site-footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
 }
 
-.unfolderUSMC77:checked ~ .foldUSMC77 {
-  display: block;
-}
-.unfolderUSMC77:checked ~ label .fold-iconUSMC77 {
-  display: inline-block;
-}
-.unfolderUSMC77:checked ~ label .unfold-iconUSMC77 {
-  display: none;
+.site-footer__logo {
+  height: 24px;
+  width: auto;
+  background-color: #ffffff;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
 }
 
-/* Fold unfold Smart Structures */
-.unfolderUSMC78 { display: none; }
-
-.toggle-labelUSMC78 {
-	display: inline-block;
-	cursor: pointer;
-	/* font-size: 15px; */
-	border-radius: 5px;
-	padding: 5px;
-}
-.unfold-iconUSMC78, .fold-iconUSMC78 {
-  color: #999;
-  // fixed width to stop the icon from wiggling
-  width: 10px;
-  display: inline-block;
-}
-.unfolderUSMC78 ~ .foldUSMC78 {
-  display: none;
-}
-.unfolderUSMC78 ~ label .fold-iconUSMC78 {
-  display: none;
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.25rem;
 }
 
-.unfolderUSMC78:checked ~ .foldUSMC78 {
-  display: block;
-}
-.unfolderUSMC78:checked ~ label .fold-iconUSMC78 {
-  display: inline-block;
-}
-.unfolderUSMC78:checked ~ label .unfold-iconUSMC78 {
-  display: none;
+.site-footer__links a {
+  color: var(--text-on-dark-muted);
+  text-decoration: none;
+  font-weight: 600;
 }
 
-/* Fold unfold Structural Dynamics */
-.unfolderUSMC79 { display: none; }
-
-.toggle-labelUSMC79 {
-	display: inline-block;
-	cursor: pointer;
-	/* font-size: 15px; */
-	border-radius: 5px;
-	padding: 5px;
-}
-.unfold-iconUSMC79, .fold-iconUSMC79 {
-  color: #999;
-  // fixed width to stop the icon from wiggling
-  width: 10px;
-  display: inline-block;
-}
-.unfolderUSMC79 ~ .foldUSMC79 {
-  display: none;
-}
-.unfolderUSMC79 ~ label .fold-iconUSMC79 {
-  display: none;
+.site-footer__links a:hover {
+  color: #ffffff;
+  text-decoration: underline;
 }
 
-.unfolderUSMC79:checked ~ .foldUSMC79 {
-  display: block;
-}
-.unfolderUSMC79:checked ~ label .fold-iconUSMC79 {
-  display: inline-block;
-}
-.unfolderUSMC79:checked ~ label .unfold-iconUSMC79 {
-  display: none;
-}
-
-/* Fold unfold Fluid Sructure Interaction */
-.unfolderUSMC7A { display: none; }
-
-.toggle-labelUSMC7A {
-	display: inline-block;
-	cursor: pointer;
-	/* font-size: 15px; */
-	border-radius: 5px;
-	padding: 5px;
-}
-.unfold-iconUSMC7A, .fold-iconUSMC7A {
-  color: #999;
-  // fixed width to stop the icon from wiggling
-  width: 10px;
-  display: inline-block;
-}
-.unfolderUSMC7A ~ .foldUSMC7A {
-  display: none;
-}
-.unfolderUSMC7A ~ label .fold-iconUSMC7A {
-  display: none;
+.site-footer__copy {
+  width: 100%;
+  margin: 0.75rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.84rem;
+  color: var(--text-on-dark-muted);
+  max-width: none;
 }
 
-.unfolderUSMC7A:checked ~ .foldUSMC7A {
-  display: block;
-}
-.unfolderUSMC7A:checked ~ label .fold-iconUSMC7A {
-  display: inline-block;
-}
-.unfolderUSMC7A:checked ~ label .unfold-iconUSMC7A {
-  display: none;
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 980px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__media {
+    max-height: 280px;
+  }
+
+  .facts-strip__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .facts-strip__item {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .facts-strip__item:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .facts-strip__item:nth-child(even) {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .facts-strip__item:nth-last-child(-n+2) {
+    border-bottom: none;
+  }
+
+  .page-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .page-sidebar {
+    position: static;
+  }
+
+  .toc__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .toc__cta {
+    display: none;
+  }
+
+  .faculty-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
-/* Fold unfold Nonlinear Mechanics */
-.unfolderUSMC7B { display: none; }
+@media (max-width: 780px) {
+  .site-brand__divider,
+  .site-brand__name {
+    display: none;
+  }
 
-.toggle-labelUSMC7B {
-	display: inline-block;
-	cursor: pointer;
-	/* font-size: 15px; */
-	border-radius: 5px;
-	padding: 5px;
-}
-.unfold-iconUSMC7B, .fold-iconUSMC7B {
-  color: #999;
-  // fixed width to stop the icon from wiggling
-  width: 10px;
-  display: inline-block;
-}
-.unfolderUSMC7B ~ .foldUSMC7B {
-  display: none;
-}
-.unfolderUSMC7B ~ label .fold-iconUSMC7B {
-  display: none;
-}
+  .nav-toggle {
+    display: inline-flex;
+  }
 
-.unfolderUSMC7B:checked ~ .foldUSMC7B {
-  display: block;
-}
-.unfolderUSMC7B:checked ~ label .fold-iconUSMC7B {
-  display: inline-block;
-}
-.unfolderUSMC7B:checked ~ label .unfold-iconUSMC7B {
-  display: none;
-}
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-md);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.75rem 1rem 1rem;
+    gap: 0.25rem;
+  }
 
-/* Fold unfold Nonlinear Mechanics */
-.unfolderUSMC87 { display: none; }
+  .site-nav.is-open {
+    display: flex;
+  }
 
-.toggle-labelUSMC87 {
-	display: inline-block;
-	cursor: pointer;
-	/* font-size: 15px; */
-	border-radius: 5px;
-	padding: 5px;
-}
-.unfold-iconUSMC87, .fold-iconUSMC87 {
-  color: #999;
-  // fixed width to stop the icon from wiggling
-  width: 10px;
-  display: inline-block;
-}
-.unfolderUSMC87 ~ .foldUSMC87 {
-  display: none;
-}
-.unfolderUSMC87 ~ label .fold-iconUSMC87 {
-  display: none;
+  .site-nav__link {
+    padding: 0.75rem 0.9rem;
+  }
+
+  .site-nav__link[aria-current="page"]::after {
+    display: none;
+  }
+
+  .research-grid,
+  .highlight-box__columns {
+    grid-template-columns: 1fr;
+  }
+
+  .course-item__summary {
+    grid-template-columns: 78px minmax(0, 1fr) 56px 20px;
+    gap: 0.55rem;
+    padding: 0.85rem 0.85rem;
+  }
+
+  .highlight-box {
+    padding: 1.25rem;
+  }
 }
 
-.unfolderUSMC87:checked ~ .foldUSMC87 {
-  display: block;
-}
-.unfolderUSMC87:checked ~ label .fold-iconUSMC87 {
-  display: inline-block;
-}
-.unfolderUSMC87:checked ~ label .unfold-iconUSMC87 {
-  display: none;
+@media (max-width: 480px) {
+  .facts-strip__list {
+    grid-template-columns: 1fr;
+  }
+
+  .facts-strip__item {
+    border-right: none;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .facts-strip__item:last-child {
+    border-bottom: none;
+  }
+
+  .site-header__actions .btn {
+    padding: 0.55rem 0.85rem;
+    font-size: 0.82rem;
+  }
+
+  .faculty-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
-/* Fold unfold Nonlinear Mechanics */
-.unfolderUSEEJ9 { display: none; }
-
-.toggle-labelUSEEJ9 {
-	display: inline-block;
-	cursor: pointer;
-	/* font-size: 15px; */
-	border-radius: 5px;
-	padding: 5px;
-}
-.unfold-iconUSEEJ9, .fold-iconUSEEJ9 {
-  color: #999;
-  // fixed width to stop the icon from wiggling
-  width: 10px;
-  display: inline-block;
-}
-.unfolderUSEEJ9 ~ .foldUSEEJ9 {
-  display: none;
-}
-.unfolderUSEEJ9 ~ label .fold-iconUSEEJ9 {
-  display: none;
-}
-
-.unfolderUSEEJ9:checked ~ .foldUSEEJ9 {
-  display: block;
-}
-.unfolderUSEEJ9:checked ~ label .fold-iconUSEEJ9 {
-  display: inline-block;
-}
-.unfolderUSEEJ9:checked ~ label .unfold-iconUSEEJ9 {
-  display: none;
-}
-
-/* Fold unfold Nonlinear Mechanics */
-.unfolderUSEEK1 { display: none; }
-
-.toggle-labelUSEEK1 {
-	display: inline-block;
-	cursor: pointer;
-	/* font-size: 15px; */
-	border-radius: 5px;
-	padding: 5px;
-}
-.unfold-iconUSEEK1, .fold-iconUSEEK1 {
-  color: #999;
-  // fixed width to stop the icon from wiggling
-  width: 10px;
-  display: inline-block;
-}
-.unfolderUSEEK1 ~ .foldUSEEK1 {
-  display: none;
-}
-.unfolderUSEEK1 ~ label .fold-iconUSEEK1 {
-  display: none;
-}
-
-.unfolderUSEEK1:checked ~ .foldUSEEK1 {
-  display: block;
-}
-.unfolderUSEEK1:checked ~ label .fold-iconUSEEK1 {
-  display: inline-block;
-}
-.unfolderUSEEK1:checked ~ label .unfold-iconUSEEK1 {
-  display: none;
-}
-
-/* Fold unfold Nonlinear Mechanics */
-.unfolderUSEEK3 { display: none; }
-
-.toggle-labelUSEEK3 {
-	display: inline-block;
-	cursor: pointer;
-	/* font-size: 15px; */
-	border-radius: 5px;
-	padding: 5px;
-}
-.unfold-iconUSEEK3, .fold-iconUSEEK3 {
-  color: #999;
-  // fixed width to stop the icon from wiggling
-  width: 10px;
-  display: inline-block;
-}
-.unfolderUSEEK3 ~ .foldUSEEK3 {
-  display: none;
-}
-.unfolderUSEEK3 ~ label .fold-iconUSEEK3 {
-  display: none;
-}
-
-.unfolderUSEEK3:checked ~ .foldUSEEK3 {
-  display: block;
-}
-.unfolderUSEEK3:checked ~ label .fold-iconUSEEK3 {
-  display: inline-block;
-}
-.unfolderUSEEK3:checked ~ label .unfold-iconUSEEK3 {
-  display: none;
-}
-
-/* Fold unfold Nonlinear Mechanics */
-.unfolderUSMC84 { display: none; }
-
-.toggle-labelUSMC84 {
-	display: inline-block;
-	cursor: pointer;
-	/* font-size: 15px; */
-	border-radius: 5px;
-	padding: 5px;
-}
-.unfold-iconUSMC84, .fold-iconUSMC84 {
-  color: #999;
-  // fixed width to stop the icon from wiggling
-  width: 10px;
-  display: inline-block;
-}
-.unfolderUSMC84 ~ .foldUSMC84 {
-  display: none;
-}
-.unfolderUSMC84 ~ label .fold-iconUSMC84 {
-  display: none;
-}
-
-.unfolderUSMC84:checked ~ .foldUSMC84 {
-  display: block;
-}
-.unfolderUSMC84:checked ~ label .fold-iconUSMC84 {
-  display: inline-block;
-}
-.unfolderUSMC84:checked ~ label .unfold-iconUSMC84 {
-  display: none;
-}
-
-/* Fold unfold Nonlinear Mechanics */
-.unfolderUSMC7C { display: none; }
-
-.toggle-labelUSMC7C {
-	display: inline-block;
-	cursor: pointer;
-	/* font-size: 15px; */
-	border-radius: 5px;
-	padding: 5px;
-}
-.unfold-iconUSMC7C, .fold-iconUSMC7C {
-  color: #999;
-  // fixed width to stop the icon from wiggling
-  width: 10px;
-  display: inline-block;
-}
-.unfolderUSMC7C ~ .foldUSMC7C {
-  display: none;
-}
-.unfolderUSMC7C ~ label .fold-iconUSMC7C {
-  display: none;
-}
-
-.unfolderUSMC7C:checked ~ .foldUSMC7C {
-  display: block;
-}
-.unfolderUSMC7C:checked ~ label .fold-iconUSMC7C {
-  display: inline-block;
-}
-.unfolderUSMC7C:checked ~ label .unfold-iconUSMC7C {
-  display: none;
-}
-
-/* Fold unfold Nonlinear Mechanics */
-.unfolderUSMC86 { display: none; }
-
-.toggle-labelUSMC86 {
-	display: inline-block;
-	cursor: pointer;
-	/* font-size: 15px; */
-	border-radius: 5px;
-	padding: 5px;
-}
-.unfold-iconUSMC86, .fold-iconUSMC86 {
-  color: #999;
-  // fixed width to stop the icon from wiggling
-  width: 10px;
-  display: inline-block;
-}
-.unfolderUSMC86 ~ .foldUSMC86 {
-  display: none;
-}
-.unfolderUSMC86 ~ label .fold-iconUSMC86 {
-  display: none;
-}
-
-.unfolderUSMC86:checked ~ .foldUSMC86 {
-  display: block;
-}
-.unfolderUSMC86:checked ~ label .fold-iconUSMC86 {
-  display: inline-block;
-}
-.unfolderUSMC86:checked ~ label .unfold-iconUSMC86 {
-  display: none;
-}
-
-/* Fold unfold Nonlinear Mechanics */
-.unfolderUSMC85 { display: none; }
-
-.toggle-labelUSMC85 {
-	display: inline-block;
-	cursor: pointer;
-	/* font-size: 15px; */
-	border-radius: 5px;
-	padding: 5px;
-}
-.unfold-iconUSMC85, .fold-iconUSMC85 {
-  color: #999;
-  // fixed width to stop the icon from wiggling
-  width: 10px;
-  display: inline-block;
-}
-.unfolderUSMC85 ~ .foldUSMC85 {
-  display: none;
-}
-.unfolderUSMC85 ~ label .fold-iconUSMC85 {
-  display: none;
-}
-
-.unfolderUSMC85:checked ~ .foldUSMC85 {
-  display: block;
-}
-.unfolderUSMC85:checked ~ label .fold-iconUSMC85 {
-  display: inline-block;
-}
-.unfolderUSMC85:checked ~ label .unfold-iconUSMC85 {
-  display: none;
-}
-
-/* Fold unfold Nonlinear Mechanics */
-.unfolderUSMC88 { display: none; }
-
-.toggle-labelUSMC88 {
-	display: inline-block;
-	cursor: pointer;
-	/* font-size: 15px; */
-	border-radius: 5px;
-	padding: 5px;
-}
-.unfold-iconUSMC88, .fold-iconUSMC88 {
-  color: #999;
-  // fixed width to stop the icon from wiggling
-  width: 10px;
-  display: inline-block;
-}
-.unfolderUSMC88 ~ .foldUSMC88 {
-  display: none;
-}
-.unfolderUSMC88 ~ label .fold-iconUSMC88 {
-  display: none;
-}
-
-.unfolderUSMC88:checked ~ .foldUSMC88 {
-  display: block;
-}
-.unfolderUSMC88:checked ~ label .fold-iconUSMC88 {
-  display: inline-block;
-}
-.unfolderUSMC88:checked ~ label .unfold-iconUSMC88 {
-  display: none;
-}
-
-/* Fold unfold Nonlinear Mechanics */
-.unfolderUAMC08 { display: none; }
-
-.toggle-labelUAMC08 {
-	display: inline-block;
-	cursor: pointer;
-	/* font-size: 15px; */
-	border-radius: 5px;
-	padding: 5px;
-}
-.unfold-iconUAMC08, .fold-iconUAMC08 {
-  color: #999;
-  // fixed width to stop the icon from wiggling
-  width: 10px;
-  display: inline-block;
-}
-.unfolderUAMC08 ~ .foldUAMC08 {
-  display: none;
-}
-.unfolderUAMC08 ~ label .fold-iconUAMC08 {
-  display: none;
-}
-
-.unfolderUAMC08:checked ~ .foldUAMC08 {
-  display: block;
-}
-.unfolderUAMC08:checked ~ label .fold-iconUAMC08 {
-  display: inline-block;
-}
-.unfolderUAMC08:checked ~ label .unfold-iconUAMC08 {
-  display: none;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }
